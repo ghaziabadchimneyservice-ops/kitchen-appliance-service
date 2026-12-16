@@ -2,14 +2,17 @@
 /* =========================================
    KITCHEN APPLIANCE SERVICE
    CENTRAL REQUEST IDENTIFICATION
+   Googlebot + AdsBot + Bingbot
 ========================================= */
 
 import { classifyBot } from "./classify-bot.js";
 import { detectCrawler } from "./detect-crawler.js";
 import { getClientIP } from "./get-client-ip.js";
 import { verifyGoogleBot } from "./verify-google-bot.js";
+import verifyBingBot from "./verify-bing-bot.js";
 
 export async function identifyRequest(req) {
+
     const userAgent = String(
         req.headers["user-agent"] || ""
     );
@@ -28,8 +31,9 @@ export async function identifyRequest(req) {
         reason: "No verification performed"
     };
 
-    // Verify Google crawler candidates
+    // Googlebot verification
     if (ip && botClassification === "googlebot_candidate") {
+
         const result = await verifyGoogleBot(ip, "googlebot");
 
         verification = {
@@ -38,8 +42,27 @@ export async function identifyRequest(req) {
         };
     }
 
-    if (ip && botClassification === "google_adsbot_candidate") {
+    // Google AdsBot verification
+    else if (ip && botClassification === "google_adsbot_candidate") {
+
         const result = await verifyGoogleBot(ip, "adsbot");
+
+        verification = {
+            ...result,
+            status: result.verified ? "verified" : "unverified"
+        };
+    }
+
+    // Bingbot verification
+    else if (
+        ip &&
+        (
+            String(crawler.name || "").toLowerCase().includes("bingbot") ||
+            String(botClassification).toLowerCase().includes("bingbot")
+        )
+    ) {
+
+        const result = await verifyBingBot(ip);
 
         verification = {
             ...result,
