@@ -1,11 +1,12 @@
+
 /* =========================================
    KITCHEN APPLIANCE SERVICE
    SERVER REQUEST INSPECTION API
 ========================================= */
 
-import { getRequestInfo } from "./lib/get-request-info.js";
-import { getCountryInfo } from "./lib/get-country-info.js";
-import { saveVisitorLog } from "./lib/save-visitor-log.js";
+import { getRequestInfo } from "../lib/get-request-info.js";
+import { getCountryInfo } from "../lib/get-country-info.js";
+import { saveVisitorLog } from "../lib/save-visitor-log.js";
 
 export default async function handler(req, res) {
 
