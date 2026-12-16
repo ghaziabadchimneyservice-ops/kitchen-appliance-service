@@ -1,0 +1,59 @@
+/* =========================================
+   KITCHEN APPLIANCE SERVICE
+   MAIN JAVASCRIPT
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Current year in footer
+    const yearElement = document.getElementById("current-year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
+    // Booking form
+    const bookingForm = document.getElementById("booking-form");
+
+    if (bookingForm) {
+
+        bookingForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const name = bookingForm.querySelector('[name="name"]');
+            const mobile = bookingForm.querySelector('[name="mobile"]');
+
+            if (!name || !mobile) {
+                alert("Booking form fields are missing.");
+                return;
+            }
+
+            const customerName = name.value.trim();
+            const customerMobile = mobile.value.trim();
+
+            if (customerName.length < 2) {
+                alert("Please enter your name.");
+                name.focus();
+                return;
+            }
+
+            const mobileNumber = customerMobile.replace(/\D/g, "");
+
+            if (!/^[6-9]\d{9}$/.test(mobileNumber)) {
+                alert("Please enter a valid 10-digit mobile number.");
+                mobile.focus();
+                return;
+            }
+
+            // Backend is not connected yet.
+            // No customer information is sent or stored here.
+            alert(
+                "Your details are valid. The booking system is not connected yet. Please try again later."
+            );
+
+        });
+
+    }
+
+});
